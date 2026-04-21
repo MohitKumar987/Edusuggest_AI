@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --color-bg: oklch(0.97 0.02 15); /* light pinkish-cream */
+  --color-fg: oklch(0.22 0 0); /* near-black */
+  --color-primary: oklch(0.62 0.12 236); /* blue */
+  --color-accent: oklch(0.68 0.11 190); /* teal */
+  --color-muted: oklch(0.92 0.01 15); /* very light pink */
+}
+
+
+.dark {
+  --color-bg: oklch(0.17 0 0);
+  --color-fg: oklch(0.98 0 0);
+  --color-primary: oklch(0.8 0.14 236);
+  --color-accent: oklch(0.76 0.1 190);
+  --color-muted: oklch(0.28 0 0);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Added smooth scroll behavior for full-page sections */
+html {
+  scroll-behavior: smooth;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium transition-colors;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.card {
+  @apply rounded-lg border p-4;
+  border-color: color-mix(in oklab, var(--color-fg), transparent 85%);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
